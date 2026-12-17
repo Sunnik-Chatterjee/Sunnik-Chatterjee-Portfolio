@@ -1,5 +1,5 @@
 <header class="topbar">
-    <a href="#home" class="brand">
+    <a href="#home" class="brand" aria-label="Sunnik Chatterjee, home">
         <span>SC</span>
         <small>BUILT ON THE FRONTIER</small>
     </a>
@@ -13,7 +13,7 @@
 
 
     <button class="music-toggle" type="button" (click)="muteToggle.emit()"
-        [attr.aria-label]="isMuted() ? 'Unmute music' : 'Mute music'" [attr.aria-pressed]="isMuted()"
+        aria-label="Background music" [attr.aria-pressed]="!isMuted()"
         title="Toggle background music">
         @if (isMuted()) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"

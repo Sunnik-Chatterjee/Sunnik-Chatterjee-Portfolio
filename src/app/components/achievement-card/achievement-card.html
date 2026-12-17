@@ -15,7 +15,8 @@
     @if (achievement.image) {
       <img
         [src]="achievement.image"
-        [alt]="achievement.title + ' emblem'"
+        [alt]="achievement.credentialUrl ? achievement.title + ' badge' : achievement.issuer + ' logo'"
+        width="112" height="112" decoding="async"
         loading="lazy"
       />
     } @else {
@@ -33,6 +34,12 @@
     <h3>{{ achievement.title }}</h3>
 
     <p>{{ achievement.description }}</p>
+    @if (achievement.score !== undefined) {
+      <p><strong>Score: {{ achievement.score }}</strong></p>
+    }
+    @if (achievement.skills?.length) {
+      <p class="skills">{{ achievement.skills?.join(' · ') }}</p>
+    }
 
   </div>
 
@@ -47,10 +54,11 @@
     @if (achievement.credentialUrl) {
       <a
         [href]="achievement.credentialUrl"
+        [attr.aria-label]="(achievement.verificationLabel ?? 'Verify Credential') + ' for ' + achievement.title + ' (opens in a new tab)'"
         target="_blank"
         rel="noopener noreferrer"
       >
-        VIEW RECORD ↗
+        {{ achievement.verificationLabel ?? 'Verify Credential' }} <span aria-hidden="true">↗</span>
       </a>
     } @else {
       <span class="record-seal">FIELD RECORD</span>

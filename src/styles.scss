@@ -27,8 +27,13 @@
     padding: 0;
     box-sizing: border-box;
 }
-html{
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
 }
 body{
     min-height: 100vh;
@@ -85,4 +90,8 @@ p{
     .container{
         width: 92%;
     }
+}
+@media (prefers-reduced-motion: reduce) {
+    /* ScrollTrigger restores an inline scroll-behavior after refresh. */
+    html, body { scroll-behavior: auto !important; }
 }

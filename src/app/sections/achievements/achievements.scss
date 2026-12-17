@@ -146,7 +146,7 @@
   margin: 2rem auto 0;
 
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.4rem;
 
   align-items: stretch;
@@ -165,7 +165,7 @@
   width: min(1200px, 90%);
   margin: 3rem auto 0;
 
-  color: rgba(234, 217, 183, 0.4);
+  color: #cdb58f;
   font-family: monospace;
   font-size: 0.58rem;
   letter-spacing: 0.15em;
@@ -179,7 +179,7 @@
    TABLET
 ======================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .achievement-board {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;

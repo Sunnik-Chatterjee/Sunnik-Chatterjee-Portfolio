@@ -2,19 +2,19 @@
     <div class="hero-background" aria-hidden="true">
   <video
     class="hero-video"
-    [src]="videoSrc()"
-    autoplay
+    [poster]="'images/hero-' + period() + '.webp'"
+    #background
     [muted]="true"
     [volume]="0"
     loop
-    preload="metadata"
+    preload="none"
     [attr.playsinline]="''"
   ></video>
 </div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-copy">
         <p class="eyebrow">
-            FULL-STACK DEVLOPER
+            FULL-STACK DEVELOPER
         </p>
         <h1>
             Sunnik
@@ -22,7 +22,7 @@
         </h1>
         <p class="hero-intro">
             I craft resilient digital experiences at the intersection of thoughtful engineering and cinematic
-            styorytelling.
+            storytelling.
         </p>
 
         <div class="hero-actions">
@@ -33,7 +33,7 @@
                 </svg>
             </a>
             <a href="https://drive.google.com/file/d/1niWqNeqH9NjwRTLg927q-wn4Kzid0f5E/view?usp=drive_link"
-                class="button button-ghost" target="_blank" rel="noopener noreferrer">View Résumé</a>
+                class="button button-ghost" aria-label="View résumé (opens in a new tab)" target="_blank" rel="noopener noreferrer">View Résumé</a>
         </div>
     </div>
 
@@ -41,5 +41,5 @@
         <span>01</span>
         <p>Keep Scrolling <br> The trail starts here</p>
     </div>
-    <a href="#about" class="scroll-cue" aria--label="Scroll to story"><span></span></a>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to story"><span></span></a>
 </section>

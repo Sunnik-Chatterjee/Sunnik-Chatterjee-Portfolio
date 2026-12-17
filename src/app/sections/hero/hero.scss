@@ -34,7 +34,7 @@
     );
 }
 .hero-copy{
-    max-width: 830px;
+    max-width: 100%;
     position: relative;
     z-index: 2;
 }
@@ -58,7 +58,7 @@
     line-height: 0.82;
 
     color: var(--color-cream);
-    text-shadow: 0 5px 30px rgba(277,7,2,0.7);
+    text-shadow: 0 5px 30px rgba(255,7,2,0.7);
 }
 .hero h1 span {
     display: block;
@@ -232,7 +232,7 @@
 @media (max-width: 420px) {
 
     .hero h1 {
-        font-size: clamp(3rem, 12vw, 4rem);
+        font-size: clamp(2.5rem, 12vw, 4rem);
     }
 
     .hero-actions {
@@ -247,4 +247,8 @@
     .hero-caption {
         display: none;
     }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none; }
+  .button { transition: none; }
 }

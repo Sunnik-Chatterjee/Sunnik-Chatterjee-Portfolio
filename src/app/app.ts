@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit, signal, ViewChild } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { afterNextRender, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Header } from './components/header/header';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
@@ -7,61 +6,45 @@ import { Skills } from './sections/skills/skills';
 import { Projects } from './sections/projects/projects';
 import { Achievements } from './sections/achievements/achievements';
 import { Contact } from './sections/contact/contact';
+import { MusicService } from './music.service';
 
 @Component({
-  imports: [Header, Hero, About, Skills,Projects,Achievements,Contact],
+  imports: [Header, Hero, About, Skills, Projects, Achievements, Contact],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App implements OnInit, AfterViewInit {
-  protected readonly title = signal('sunnik-portfolio');
-  isMuted = signal(false);
+export class App {
+  readonly music = inject(MusicService);
+  readonly firstVisit = this.music.preference() === null;
+  readonly leaving = signal(false);
+  private readonly intro = viewChild<ElementRef<HTMLDialogElement>>('intro');
 
-  @ViewChild('backgroundMusic')
-  backgroundMusic!: ElementRef<HTMLAudioElement>;
-
-  async ngAfterViewInit(): Promise<void> {
-  const audio = this.backgroundMusic.nativeElement;
-
-  audio.volume = 0.5;
-
-  try {
-    await audio.play();
-  } catch {
-    audio.muted = true;
-    this.isMuted.set(true);
-  }
-}
-
-toggleMute(): void {
-  const audio = this.backgroundMusic.nativeElement;
-
-  audio.muted = !audio.muted;
-  this.isMuted.set(audio.muted);
-}
-  isDay = true;
-
-  videoSrc = '';
-  musicSrc = '';
-  posterSrc = '';
-  ngOnInit(): void {
-    this.setEnvironment();
+  constructor() {
+    afterNextRender(() => {
+      if (this.firstVisit) this.intro()?.nativeElement.showModal?.();
+      else if (this.music.preference() === 'on') void this.music.play();
+    });
   }
 
-  setEnvironment(): void {
-    const currentHour = new Date().getHours();
-
-    // Day: 6 AM to 5:59 PM
-    // Night: 6 PM to 5:59 AM
-    this.isDay = currentHour >= 6 && currentHour < 18;
-
-    if (this.isDay) {
-      this.videoSrc = '/videos/hero-day.mp4';
-      this.musicSrc = '/audios/day-background-music.mp3';
-    } else {
-      this.videoSrc = '/videos/hero-night.mp4';
-      this.musicSrc = '/audios/night-background-music.mp3';
+  enter(sound: boolean): void {
+    if (this.leaving()) return;
+    this.music.choose(sound);
+    this.leaving.set(true);
+    const dialog = this.intro()?.nativeElement;
+    if (!dialog) return;
+    const close = () => dialog.close?.();
+    if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
+      close();
+      return;
     }
+    const fallback = window.setTimeout(close, 750);
+    const finish = (event: AnimationEvent) => {
+      if (event.target !== dialog) return;
+      dialog.removeEventListener('animationend', finish);
+      clearTimeout(fallback);
+      close();
+    };
+    dialog.addEventListener('animationend', finish);
   }
 }

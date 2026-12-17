@@ -1,5 +1,5 @@
 
-<section class="contact section" id="contact">
+<section class="contact section" aria-label="Contact">
 
   <!-- Ambient atmosphere -->
   <div class="contact-atmosphere" aria-hidden="true">
@@ -157,7 +157,7 @@
       />
 
       @if (f.name.touched && f.name.invalid) {
-        <small class="field-error">
+        <small class="field-error" role="alert">
           Please enter your name (at least 2 characters).
         </small>
       }
@@ -173,7 +173,7 @@
       />
 
       @if (f.email.touched && f.email.invalid) {
-        <small class="field-error">
+        <small class="field-error" role="alert">
           Please enter a valid email address.
         </small>
       }
@@ -188,7 +188,7 @@
       ></textarea>
 
       @if (f.message.touched && f.message.invalid) {
-        <small class="field-error">
+        <small class="field-error" role="alert">
           Your message should contain at least 10 characters.
         </small>
       }

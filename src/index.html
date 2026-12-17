@@ -2,12 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Sunnik Chatterjee Portfolio</title>
+  <title>Sunnik Chatterjee | Full-Stack Developer</title>
+  <meta name="description" content="Explore Sunnik Chatterjee’s Android, web and backend projects, including ALTRIVO, Kavach and BroFin, along with technical skills and verified credentials.">
+  <link rel="canonical" href="https://sunnik-chatterjee-portfolio-rho.vercel.app/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Sunnik Chatterjee">
+  <meta property="og:title" content="Sunnik Chatterjee | Full-Stack Developer">
+  <meta property="og:description" content="Explore Sunnik Chatterjee’s Android, web and backend projects, including ALTRIVO, Kavach and BroFin, along with technical skills and verified credentials.">
+  <meta property="og:url" content="https://sunnik-chatterjee-portfolio-rho.vercel.app/">
+  <meta property="og:image" content="https://sunnik-chatterjee-portfolio-rho.vercel.app/images/hero-day.webp">
+  <meta property="og:image:alt" content="Western landscape from Sunnik Chatterjee’s portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sunnik Chatterjee | Full-Stack Developer">
+  <meta name="twitter:description" content="Explore Sunnik Chatterjee’s Android, web and backend projects, including ALTRIVO, Kavach and BroFin, along with technical skills and verified credentials.">
+  <meta name="twitter:image" content="https://sunnik-chatterjee-portfolio-rho.vercel.app/images/hero-day.webp">
+  <meta name="twitter:image:alt" content="Western landscape from Sunnik Chatterjee’s portfolio">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sunnik Chatterjee",
+      "url": "https://sunnik-chatterjee-portfolio-rho.vercel.app/",
+      "image": "https://sunnik-chatterjee-portfolio-rho.vercel.app/images/about-768.webp",
+      "jobTitle": "Full-Stack Developer",
+      "sameAs": ["https://github.com/Sunnik-Chatterjee"]
+    }
+  </script>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="outlaw.ico">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    const hour = new Date().getHours();
+    const poster = document.createElement('link');
+    poster.rel = 'preload';
+    poster.as = 'image';
+    poster.href = hour >= 6 && hour < 18 ? 'images/hero-day.webp' : 'images/hero-night.webp';
+    document.head.append(poster);
+  </script>
+  <style>
+    body { margin: 0; background: #130d0a; }
+    .opening {
+      position: fixed; inset: 0; z-index: 100; margin: 0; border: none;
+      box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+      overflow: auto; padding: 1.25rem; display: grid; place-content: safe center;
+      justify-items: center; gap: clamp(1.25rem, 5vh, 3rem); text-align: center;
+      color: #f2dfbd; background: radial-gradient(ellipse at 50% 65%, #402215, #1a100b 58%, #100a07);
+    }
+    dialog.opening:not([open]) { display: none; }
+    html:has(dialog.opening[open]) { overflow: hidden; }
+    .opening-brand { display: grid; justify-items: center; gap: clamp(.8rem, 3vh, 1.8rem); }
+    .opening-brand b {
+      font: 1.6rem Georgia, serif; padding: .6rem; border: 1px solid #c5a16b; transform: rotate(-4deg);
+    }
+    .opening-brand strong { font: normal clamp(1.7rem, 6vw, 5.5rem)/1.1 Georgia, serif; }
+    .opening-brand span {
+      font: .72rem monospace; letter-spacing: .22em; text-transform: uppercase; color: #dda966;
+    }
+    #opening { pointer-events: none; animation: release 0s 8s forwards; }
+    #opening i { width: 12rem; height: 2px; background: #68432c; overflow: hidden; }
+    #opening i::before {
+      content: ''; display: block; height: 100%; background: #edbd79;
+      animation: crossing 1.15s ease-in-out infinite;
+    }
+    app-root:not(:empty) + #opening { animation: release .95s ease-in-out forwards; }
+    app-root:has(dialog.opening) + #opening { visibility: hidden; animation: none; }
+    @keyframes release { to { opacity: 0; visibility: hidden; } }
+    @keyframes crossing { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    @media (max-height: 400px) { .opening-brand b { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      #opening i::before { animation: none; }
+      app-root:not(:empty) + #opening { animation-duration: 0s; }
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>
+  <div id="opening" class="opening" role="status" aria-label="Opening Sunnik Chatterjee’s portfolio">
+    <div class="opening-brand">
+      <b aria-hidden="true">SC</b>
+      <strong>Sunnik Chatterjee</strong>
+      <span>Built on the frontier</span>
+    </div>
+    <i aria-hidden="true"></i>
+  </div>
 </body>
 </html>

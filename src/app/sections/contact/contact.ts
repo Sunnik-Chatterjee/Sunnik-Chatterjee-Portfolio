@@ -51,21 +51,12 @@ export class Contact {
       return;
     }
 
-    console.log('Contact form submission started');
-
-    console.log(
-      'Honeypot value:',
-      JSON.stringify(this.f.website.value)
-    );
-
     if (this.f.website.value.trim()) {
       console.warn('Submission blocked by honeypot!');
       this.contactForm.reset();
       this.submitStatus.set('success');
       return;
     }
-
-    console.log('Sending request to Google Apps Script...');
 
     this.isSubmitting.set(true);
     this.submitStatus.set('idle');
@@ -77,13 +68,11 @@ export class Contact {
         message: this.f.message.value.trim()
       });
 
-      const response = await fetch(this.SCRIPT_URL, {
+      await fetch(this.SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         body: payload
       });
-
-      console.log('Fetch completed:', response.type);
 
       this.submitStatus.set('success');
       this.contactForm.reset();

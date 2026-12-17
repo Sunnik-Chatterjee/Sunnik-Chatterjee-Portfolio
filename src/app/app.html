@@ -1,18 +1,49 @@
-<audio
-  #backgroundMusic
-  [src]="musicSrc"
-  loop
-  preload="auto"
-></audio>
+@if (firstVisit) {
+  <dialog #intro class="opening sound-choice" [class.leaving]="leaving()"
+          aria-labelledby="intro-title" (cancel)="$event.preventDefault(); enter(false)">
+    <div class="opening-brand">
+      <b aria-hidden="true">SC</b>
+      <strong id="intro-title">Sunnik Chatterjee</strong>
+      <span>Built on the frontier</span>
+    </div>
+    <div class="choices">
+      <button type="button" (click)="enter(true)">Enter with Sound</button>
+      <button type="button" (click)="enter(false)">Continue Without Sound</button>
+    </div>
+  </dialog>
+}
 
-<app-header
-  [isMuted]="isMuted()"
-  (muteToggle)="toggleMute()"
-></app-header>
+<app-header [isMuted]="!music.active()" (muteToggle)="music.choose(!music.active())" />
+<div aria-live="polite" class="sound-status">
+  @switch (music.state()) {
+    @case ('awaiting') {
+      @if (music.preference() === 'on') {
+        <button (click)="music.choose(true)">Tap to start sound</button>
+        <button (click)="music.choose(false)">Stay silent</button>
+      }
+    }
+    @case ('loading') { <span>Loading sound…</span> }
+    @case ('failed') {
+      <span>Audio could not load or play.</span>
+      <button (click)="music.choose(true)">Retry sound</button>
+      <button (click)="music.choose(false)">Stay silent</button>
+    }
+    @case ('playing') { <span class="sr-only">Music playing</span> }
+    @case ('paused') { <span class="sr-only">Music paused</span> }
+  }
+</div>
 
-<app-hero [videoSrc]="videoSrc"></app-hero>
+<main id="main">
+<app-hero [period]="music.period"></app-hero>
 <app-about></app-about>
 <app-skills></app-skills>
 <app-projects></app-projects>
 <app-achievements></app-achievements>
-<app-contact></app-contact>
+<div id="contact">
+  @defer (on viewport) {
+    <app-contact />
+  } @placeholder {
+    <div style="min-height: 100svh"></div>
+  }
+</div>
+</main>

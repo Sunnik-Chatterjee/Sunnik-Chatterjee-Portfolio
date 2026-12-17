@@ -19,41 +19,16 @@
     <div class="nail nail-one" aria-hidden="true"></div>
     <div class="nail nail-two" aria-hidden="true"></div>
 
-    <article class="skill-item">
-      <span class="skill-number">01</span>
-      <div class="skill-content">
-        <h3>LANGUAGES</h3>
-        <p>Java · Kotlin · Python · C++ · JavaScript · SQL · TypeScript</p>
-      </div>
-      <i class="skill-indicator" aria-hidden="true"></i>
-    </article>
-
-    <article class="skill-item">
-      <span class="skill-number">02</span>
-      <div class="skill-content">
-        <h3>FRAMEWORKS</h3>
-        <p>Spring Boot · Angular · FastAPI · Jetpack Compose</p>
-      </div>
-      <i class="skill-indicator" aria-hidden="true"></i>
-    </article>
-
-    <article class="skill-item">
-      <span class="skill-number">03</span>
-      <div class="skill-content">
-        <h3>DATABASES</h3>
-        <p>PostgreSQL · MongoDB · MySQL · Firebase</p>
-      </div>
-      <i class="skill-indicator" aria-hidden="true"></i>
-    </article>
-
-    <article class="skill-item">
-      <span class="skill-number">04</span>
-      <div class="skill-content">
-        <h3>ENGINEERING TOOLS</h3>
-        <p>Git · GitHub · Docker · Postman · Render</p>
-      </div>
-      <i class="skill-indicator" aria-hidden="true"></i>
-    </article>
+    @for (skill of skills; track skill.title; let index = $index) {
+      <article class="skill-item">
+        <span class="skill-number">{{ (index + 1).toString().padStart(2, '0') }}</span>
+        <div class="skill-content">
+          <h3>{{ skill.title }}</h3>
+          <p>{{ skill.tools }}</p>
+        </div>
+        <i class="skill-indicator" aria-hidden="true"></i>
+      </article>
+    }
   </div>
 
   <!-- Keep the lantern as a sibling of the heading and board -->

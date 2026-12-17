@@ -15,6 +15,7 @@ export class About implements AfterViewInit, OnDestroy {
 
     ngAfterViewInit(): void {
 
+        if (!window.IntersectionObserver) return;
         const section = this.aboutSection.nativeElement;
 
         section.classList.add('reveal-enabled');

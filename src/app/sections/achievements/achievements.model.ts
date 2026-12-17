@@ -5,7 +5,10 @@ export interface Achievement {
   issuer: string;
   description: string;
 
-  type: 'certification' | 'recognition' | 'milestone';
+  type: 'Certification' | 'Training Badge' | 'Course Completion' | 'Recognition';
+  skills?: readonly string[];
+  score?: number;
+  verificationLabel?: string;
 
   date?: string;
   credentialUrl?: string;

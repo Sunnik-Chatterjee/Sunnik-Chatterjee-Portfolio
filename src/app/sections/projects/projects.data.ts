@@ -74,7 +74,7 @@ export const PROJECTS: readonly Project[] = [
     title: 'BusEase',
     category: 'SIH 2026 - Transportation & Logistics',
     tagline: 'Real-Time Public Transport Tracking for Small Cities',
-    description: 'An ideation and backend implementation addressing real-time public transport tracking for small cities, conceptualized for Smart India Hackathon 2026. The API accepts GPS updates and searches upcoming stops.',
+    description: 'A concept and backend prototype for Smart India Hackathon 2026. The API accepts GPS updates and searches upcoming stops. Live passenger tracking is proposed.',
     technologies: ['Python', 'FastAPI', 'MongoDB'],
     githubUrl: github + 'Bus-EaseBackend',
   },
