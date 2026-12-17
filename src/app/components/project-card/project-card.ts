@@ -4,7 +4,6 @@ import { Project } from '../../sections/projects/project.model';
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [],
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
 })

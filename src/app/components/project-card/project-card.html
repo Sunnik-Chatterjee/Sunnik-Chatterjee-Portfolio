@@ -12,17 +12,22 @@
   </header>
 
   <!-- Project image -->
-  <div class="wanted-image">
+  <div class="wanted-image" [class.has-status]="project.image && project.status">
 
     @if (project.image) {
       <img
         [src]="project.image"
-        [alt]="project.title + ' project preview'"
-        loading="lazy"
+        [attr.srcset]="project.largeImage ? project.image + ' 400w, ' + project.largeImage + ' ' + (project.largeImageWidth ?? 800) + 'w' : null"
+        sizes="(max-width: 480px) 82vw, 380px"
+        [alt]="project.imageAlt ?? project.title"
+        loading="lazy" decoding="async"
       />
+      @if (project.status) {
+        <span class="preview-status">{{ project.status }}</span>
+      }
     } @else {
       <div class="image-placeholder">
-        <span>PROJECT PREVIEW</span>
+        <span>{{ project.status ?? 'PREVIEW UNAVAILABLE' }}</span>
       </div>
     }
 
@@ -46,38 +51,41 @@
     </p>
 
     <!-- Technology stack -->
-    <div class="project-technologies">
-      @for (technology of project.technologies; track technology) {
-        <span class="technology-tag">
-          {{ technology }}
-        </span>
-      }
-    </div>
+    @if (project.technologies.length) {
+      <div class="project-technologies">
+        @for (technology of project.technologies; track technology) {
+          <span class="technology-tag">
+            {{ technology }}
+          </span>
+        }
+      </div>
+    }
 
-    <!-- Project links -->
-    <footer class="wanted-footer">
+    @if (project.githubUrl || project.liveUrl) {
+      <footer class="wanted-footer">
 
-      @if (project.githubUrl) {
-        <a
-          [href]="project.githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          CODE <span>↗</span>
-        </a>
-      }
+        @if (project.githubUrl) {
+          <a
+            [href]="project.githubUrl" [attr.aria-label]="'Code for ' + project.title"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CODE <span>↗</span>
+          </a>
+        }
 
-      @if (project.liveUrl) {
-        <a
-          [href]="project.liveUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LIVE DEMO <span>↗</span>
-        </a>
-      }
+        @if (project.liveUrl) {
+          <a
+            [href]="project.liveUrl" [attr.aria-label]="'Frontend preview of ' + project.title"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PREVIEW <span>↗</span>
+          </a>
+        }
 
-    </footer>
+      </footer>
+    }
 
   </div>
 

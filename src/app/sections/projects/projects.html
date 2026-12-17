@@ -1,5 +1,5 @@
 
-<section class="projects section" id="projects" #projectsSection>
+<section class="projects section" id="projects">
 
   <!-- Section heading -->
   <div class="projects-intro" data-reveal>
@@ -59,24 +59,19 @@
   </div>
 
   <!-- Horizontal project gallery -->
-  <div class="projects-viewport" #projectsViewport>
+  <div class="projects-viewport" role="region" aria-label="Selected projects" tabindex="0" #projectsViewport>
 
     <div class="wanted-board" #wantedBoard>
 
-      @for (project of projects; track project.id; let i = $index) {
-        <div
-          class="project-item"
-          [style.--r]="i % 2 === 0 ? '-1deg' : '1deg'"
-        >
-          <app-project-card [project]="project" />
-        </div>
+      @for (project of projects; track project.id) {
+        <app-project-card class="project-item" [project]="project" />
       }
 
       <!-- Next project teaser -->
       <article class="teaser-card">
 
         <div class="teaser-top">
-          <span>BOUNTY NO. {{ ((projects?.length ?? 0) + 1) | number:'3.0-0' }}</span>
+          <span>BOUNTY NO. {{ (projects.length + 1) | number:'3.0-0' }}</span>
           <span>RESTRICTED ACCESS</span>
         </div>
 

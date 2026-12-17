@@ -5,11 +5,15 @@ export interface Project {
   category: string;
   tagline: string;
   description: string;
-  technologies: string[];
+  technologies: readonly string[];
 
   image?: string;
+  largeImage?: string;
+  largeImageWidth?: number;
+  imageAlt?: string;
   githubUrl?: string;
   liveUrl?: string;
 
+  status?: string;
   featured?: boolean;
 }
